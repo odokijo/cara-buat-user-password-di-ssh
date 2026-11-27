@@ -97,19 +97,22 @@ Secara bawaan, penyedia VPS (seperti AWS Lightsail, GCP, dll.) mematikan login b
    grep -rn "PasswordAuthentication" /etc/ssh/
    ```
 ========================================
-akan muncul tulisan seperti di bawah ini:
+> akan muncul tulisan seperti di bawah ini:
 ---------------------------------------------------------------------------
 text
-/etc/ssh/sshd_config:66:PasswordAuthentication yes
-/etc/ssh/sshd_config:88:# PasswordAuthentication.  Depending on your PAM configuration,
-/etc/ssh/sshd_config:92:# PAM authentication, then enable this but set PasswordAuthentication
-/etc/ssh/ssh_config:25:#   PasswordAuthentication yes
-/etc/ssh/sshd_config.d/60-cloudimg-settings.conf:1:PasswordAuthentication no
-/etc/ssh/sshd_config.backup.uninstall:66:#PasswordAuthentication yes
-/etc/ssh/sshd_config.backup.uninstall:88:#PasswordAuthentication.  Depending on your PAM configuration,
-/etc/ssh/sshd_config.backup.uninstall:92:# PAM authentication, then enable this but set PasswordAuthentication
+> /etc/ssh/sshd_config:66:PasswordAuthentication yes
+> /etc/ssh/sshd_config:88:
+PasswordAuthentication. Depending on your PAM configuration,
+> /etc/ssh/sshd_config:92: PAM authentication, then enable this but set PasswordAuthentication
+> /etc/ssh/ssh_config:25:  PasswordAuthentication yes
+> /etc/ssh/sshd_config.d/60-cloudimg-settings.conf:1:PasswordAuthentication no
+> /etc/ssh/sshd_config.backup.uninstall:66:#PasswordAuthentication yes
+> /etc/ssh/sshd_config.backup.uninstall:88: PasswordAuthentication.  Depending on your PAM configuration,
+> /etc/ssh/sshd_config.backup.uninstall:92: PAM authentication, then enable this but set PasswordAuthentication
 =======================================
-Jika muncul file seperti /etc/ssh/sshd_config.d/50-cloud-init.conf atau 60-cloudimg-settings.conf dengan nilai no, edit file tersebut dan ubah menjadi yes.
+Jika muncul file seperti ini
+> /etc/ssh/sshd_config.d/50-cloud-init.conf atau
+> 60-cloudimg-settings.conf dengan nilai no, edit file tersebut dan ubah menjadi yes.
 =======================================
 2. **Periksa hasil pencarian:**
    Jika muncul file di dalam folder `sshd_config.d/` yang masih bernilai `no` (contohnya `60-cloudimg-settings.conf` atau `50-cloud-init.conf`), file inilah penyebab utamanya:
@@ -137,8 +140,9 @@ Jika muncul file seperti /etc/ssh/sshd_config.d/50-cloud-init.conf atau 60-cloud
 
 > [!TIP]
 > **Uji Coba Koneksi**
-> Anda dapat mengetes login melalui terminal dengan perintah `ssh namauser@ip_server_anda` atau langsung mencoba menghubungkan kembali aplikasi VPN/tunneling Anda.
+> Anda dapat mengetes login melalui terminal dengan perintah `ssh namauser@ip_server_anda`
+> atau langsung mencoba menghubungkan kembali aplikasi VPN/tunneling Anda.
 =======================================
-kembali gunakan httpCustom, dark+ , XVEON apk, netmod, http injector, kentang Vpn DLL
+> kembali gunakan httpCustom, dark+ , XVEON apk, netmod, http injector, kentang Vpn DLL
 =======================================
 > =======================================
