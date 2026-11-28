@@ -84,10 +84,10 @@ Secara bawaan, penyedia VPS (seperti AWS Lightsail, GCP, dll.) mematikan login b
 > [!CAUTION]
 > **Gejala Error pada HTTP Custom, Dark+, XVEON, NetMod, HTTP Injector, Kentang VPN, dll.:**
 >
-======================================
+==============================
 > [18:10:21] SSH: Autentikasi kata sandi gagal: Server menolak nama pengguna atau kata sandi.
 >
-======================================
+==============================
 > Error ini sering terjadi meskipun `/etc/ssh/sshd_config` sudah diubah menjadi `yes`, karena tertimpa oleh file konfigurasi tambahan dari *cloud-init*.
 
 ### Cara Mengatasinya:
@@ -96,9 +96,9 @@ Secara bawaan, penyedia VPS (seperti AWS Lightsail, GCP, dll.) mematikan login b
    ```bash
    grep -rn "PasswordAuthentication" /etc/ssh/
    ```
-========================================
+=============================
 > akan muncul tulisan seperti di bawah ini:
----------------------------------------------------------------------------
+------------------------------
 text
 > /etc/ssh/sshd_config:66:PasswordAuthentication yes
 > /etc/ssh/sshd_config:88:
@@ -109,17 +109,19 @@ PasswordAuthentication. Depending on your PAM configuration,
 > /etc/ssh/sshd_config.backup.uninstall:66:#PasswordAuthentication yes
 > /etc/ssh/sshd_config.backup.uninstall:88: PasswordAuthentication.  Depending on your PAM configuration,
 > /etc/ssh/sshd_config.backup.uninstall:92: PAM authentication, then enable this but set PasswordAuthentication
-=======================================
-Jika muncul file seperti ini
+=============================
+> Jika muncul file seperti ini
+> 
 > /etc/ssh/sshd_config.d/50-cloud-init.conf atau
 > 60-cloudimg-settings.conf dengan nilai no, edit file tersebut dan ubah menjadi yes.
-=======================================
+=============================
 2. **Periksa hasil pencarian:**
    Jika muncul file di dalam folder `sshd_config.d/` yang masih bernilai `no` (contohnya `60-cloudimg-settings.conf` atau `50-cloud-init.conf`), file inilah penyebab utamanya:
-   ```text
-   /etc/ssh/sshd_config:66:PasswordAuthentication yes
-   /etc/ssh/sshd_config.d/60-cloudimg-settings.conf:1:PasswordAuthentication no
-   ```
+> 
+text
+   > /etc/ssh/sshd_config:66:PasswordAuthentication yes
+  > /etc/ssh/sshd_config.d/60-cloudimg-settings.conf:1:PasswordAuthentication no
+----------------------------   
 
 3. **Edit file tambahan tersebut:**
    ```bash
@@ -138,11 +140,9 @@ Jika muncul file seperti ini
    sudo systemctl restart ssh
    ```
 
-> [!TIP]
-> **Uji Coba Koneksi**
-> Anda dapat mengetes login melalui terminal dengan perintah `ssh namauser@ip_server_anda`
-> atau langsung mencoba menghubungkan kembali aplikasi VPN/tunneling Anda.
-=======================================
-> kembali gunakan httpCustom, dark+ , XVEON apk, netmod, http injector, kentang Vpn DLL
-=======================================
-> =======================================
+===================================
+> [!TIP] Uji Coba Koneksi Anda dapat mengetes login melalui terminal dengan perintah ssh namauser@ip_server_anda 
+> atau langsung mencoba menghubungkan kembali aplikasi VPN/tunneling Anda. 
+===================================
+> kembali gunakan httpCustom, dark+ , XVEON apk, netmod, http injector, kentang Vpn DLL 
+===================================
